@@ -380,7 +380,7 @@ func TestHighlightStateDetectFoldRegionsUsesTreeSitter(t *testing.T) {
 
 func TestHighlightStateDetectFoldRegionsFallsBackToHeuristic(t *testing.T) {
 	hs := newHighlightState()
-	if ok := hs.setup("notes.txt"); ok {
+	if ok := hs.setup("notes.unsupported"); ok {
 		t.Fatal("unexpected tree-sitter setup for plain text")
 	}
 
