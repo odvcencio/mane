@@ -31,7 +31,7 @@ require (
 	github.com/jmespath/go-jmespath v0.4.0 // indirect
 	github.com/lucasb-eyer/go-colorful v1.3.0 // indirect
 	github.com/mattn/go-runewidth v0.0.19 // indirect
-	github.com/odvcencio/gotreesitter v0.1.0
+	github.com/odvcencio/gotreesitter v0.59.0
 	github.com/oklog/ulid/v2 v2.1.1 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/u2takey/ffmpeg-go v0.5.0 // indirect
@@ -42,5 +42,3 @@ require (
 	golang.org/x/term v0.40.0 // indirect
 	golang.org/x/text v0.34.0 // indirect
 )
-
-replace github.com/odvcencio/gotreesitter => ../gotreesitter

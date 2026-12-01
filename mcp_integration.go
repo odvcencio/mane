@@ -493,12 +493,18 @@ func parseTreeForText(path string, source []byte) (*gotreesitter.Tree, *gotreesi
 	}
 
 	parser := gotreesitter.NewParser(lang)
-	var tree *gotreesitter.Tree
+	var (
+		tree *gotreesitter.Tree
+		err  error
+	)
 	if entry.TokenSourceFactory != nil {
 		ts := entry.TokenSourceFactory(source, lang)
-		tree = parser.ParseWithTokenSource(source, ts)
+		tree, err = parser.ParseWithTokenSource(source, ts)
 	} else {
-		tree = parser.Parse(source)
+		tree, err = parser.Parse(source)
+	}
+	if err != nil {
+		return nil, nil, fmt.Errorf("failed to parse %s: %w", path, err)
 	}
 	if tree == nil || tree.RootNode() == nil {
 		return nil, nil, fmt.Errorf("failed to parse %s", path)
